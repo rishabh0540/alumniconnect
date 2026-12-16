@@ -1,0 +1,3739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alumni Connect by Saarrthi — Private Alumni Directory &amp; Portal for Schools &amp; Colleges</title>
+  <meta name="description" content="Stop losing alumni records in old Excel files and buried WhatsApp groups. Launch your school or college's private alumni portal with Alumni Connect by Saarrthi.co.in." />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Alumni Connect by Saarrthi — Private Alumni Portal for Schools &amp; Colleges" />
+  <meta property="og:description" content="One private platform to connect, manage, and reach every graduate without hours of manual spreadsheet work." />
+  <meta property="og:url" content="https://saarrthi.co.in" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#F26522" />
+
+  <!-- Google Fonts: Poppins (Weights 400, 500, 600 strictly as specified) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-subtle: #FAFAFA;
+      --bg-cream: #FFF8F4;
+      --bg-muted: #F3F4F6;
+      --border-hairline: #E5E5E5;
+      --border-accent: #FBD0BC;
+      --text-primary: #111111;
+      --text-secondary: #525252;
+      --text-muted: #737373;
+      --brand-orange: #F26522;
+      --brand-orange-hover: #D95314;
+      --brand-orange-tint: #FFF5F0;
+      --status-green-bg: #ECFDF5;
+      --status-green-text: #065F46;
+      --status-green-border: #A7F3D0;
+      --status-red-bg: #FEF2F2;
+      --status-red-text: #991B1B;
+      --status-red-border: #FECACA;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 9999px;
+      --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --container-max: 1140px;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      font-weight: 400;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       LIGHT & PROFESSIONAL MOTION SYSTEM
+       ========================================================================== */
+    @keyframes heroEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(3px);
+      }
+    }
+
+    @keyframes liveDotPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(6, 95, 70, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 0 4px rgba(6, 95, 70, 0);
+      }
+    }
+
+    @keyframes panelSwitchIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(2px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero staggered initial entrance */
+    .hero-copy .eyebrow {
+      animation: heroEntrance 0.55s var(--ease-out-expo) both;
+    }
+
+    .hero-copy .h1 {
+      animation: heroEntrance 0.6s var(--ease-out-expo) 0.08s both;
+    }
+
+    .hero-copy .lead {
+      animation: heroEntrance 0.6s var(--ease-out-expo) 0.16s both;
+    }
+
+    .hero-copy .hero-actions {
+      animation: heroEntrance 0.6s var(--ease-out-expo) 0.24s both;
+    }
+
+    .hero-copy .pricing-hint {
+      animation: heroEntrance 0.6s var(--ease-out-expo) 0.32s both;
+    }
+
+    .hero-graphic-card {
+      animation: heroEntrance 0.7s var(--ease-out-expo) 0.18s both;
+    }
+
+    /* Scroll reveal utility states */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(32px) scale(0.975);
+      transition: opacity 0.68s var(--ease-out-expo), transform 0.68s var(--ease-out-expo);
+      will-change: opacity, transform;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .pvs-card.reveal-from-left {
+      opacity: 0;
+      transform: translate(-28px, 24px) scale(0.97);
+    }
+
+    .pvs-card.reveal-from-right {
+      opacity: 0;
+      transform: translate(28px, 24px) scale(0.97);
+    }
+
+    .pvs-card.reveal-from-left.is-visible,
+    .pvs-card.reveal-from-right.is-visible {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+
+    .pvs-card .pvs-row {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.52s var(--ease-out-expo), transform 0.52s var(--ease-out-expo), border-color 0.2s ease;
+    }
+
+    .pvs-card.is-visible .pvs-row:nth-child(1) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.14s;
+    }
+
+    .pvs-card.is-visible .pvs-row:nth-child(2) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.24s;
+    }
+
+    .pvs-card.is-visible .pvs-row:nth-child(3) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.34s;
+    }
+
+    @media (max-width: 767px) {
+      .pvs-card.reveal-from-left,
+      .pvs-card.reveal-from-right {
+        transform: translateY(28px) scale(0.975);
+      }
+    }
+
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       LAYOUT & UTILITY CLASSES
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .container {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+    }
+
+    .section {
+      padding-top: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-top: 84px;
+        padding-bottom: 84px;
+      }
+    }
+
+    .section-subtle {
+      background-color: var(--bg-subtle);
+    }
+
+    /* Typography Helpers */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand-orange);
+      background-color: var(--brand-orange-tint);
+      border: 1px solid var(--border-accent);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
+      max-width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .eyebrow {
+        font-size: 0.75rem;
+        padding: 5px 12px;
+        margin-bottom: 16px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .eyebrow {
+        background-color: transparent;
+        border: none;
+        padding: 0;
+        border-radius: 0;
+      }
+
+      .section-header-center .eyebrow {
+        background-color: var(--brand-orange-tint);
+        border: 1px solid var(--border-accent);
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+      }
+    }
+
+    .h1 {
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 640px) {
+      .h1 {
+        font-size: 2.35rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .h1 {
+        font-size: 2.85rem;
+        line-height: 1.16;
+      }
+    }
+
+    .h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 768px) {
+      .h2 {
+        font-size: 2rem;
+      }
+    }
+
+    .h3 {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 768px) {
+      .h3 {
+        font-size: 1.0625rem;
+      }
+    }
+
+    .lead {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 640px;
+    }
+
+    @media (min-width: 768px) {
+      .lead {
+        font-size: 1.0625rem;
+        line-height: 1.6;
+      }
+    }
+
+    .section-header-center {
+      max-width: 660px;
+      margin: 0 auto 32px auto;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .section-header-center {
+        margin-bottom: 44px;
+      }
+    }
+
+    .section-header-center .lead {
+      margin: 12px auto 0 auto;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s var(--ease-spring), box-shadow 0.18s ease;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .btn {
+        padding: 10px 18px;
+        font-size: 0.9375rem;
+        gap: 8px;
+      }
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    .btn-primary {
+      background-color: var(--brand-orange);
+      color: #FFFFFF;
+      border-color: var(--brand-orange);
+    }
+
+    .btn-primary:hover, .btn-primary:focus-visible {
+      background-color: var(--brand-orange-hover);
+      border-color: var(--brand-orange-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(242, 101, 34, 0.22);
+    }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: var(--text-primary);
+      border-color: var(--border-hairline);
+    }
+
+    .btn-secondary:hover, .btn-secondary:focus-visible {
+      background-color: var(--bg-subtle);
+      border-color: #CCCCCC;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(17, 17, 17, 0.05);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.8125rem;
+    }
+
+    .check-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      transition: color 0.15s ease;
+    }
+
+    .check-list li:hover {
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 768px) {
+      .check-list li {
+        font-size: 0.9375rem;
+      }
+    }
+
+    .check-list li svg {
+      color: var(--brand-orange);
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .check-list li:hover svg {
+      transform: scale(1.12);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .status-approved {
+      background-color: var(--status-green-bg);
+      color: var(--status-green-text);
+      border: 1px solid var(--status-green-border);
+    }
+
+    /* ==========================================================================
+       FIXED MINIMAL HEADER & MOBILE HAMBURGER DRAWER
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      transition: box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .site-header.scrolled {
+      box-shadow: 0 4px 20px rgba(17, 17, 17, 0.045);
+      background-color: rgba(255, 255, 255, 0.99);
+    }
+
+    @media (min-width: 768px) {
+      .site-header {
+        height: 64px;
+      }
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      min-width: 0;
+    }
+
+    .brand-square {
+      width: 12px;
+      height: 12px;
+      background-color: var(--brand-orange);
+      border-radius: 3px;
+      flex-shrink: 0;
+      transition: transform 0.25s var(--ease-spring);
+    }
+
+    .brand-lockup:hover .brand-square {
+      transform: rotate(12deg) scale(1.08);
+    }
+
+    .brand-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+      .brand-title {
+        font-size: 1rem;
+      }
+    }
+
+    .brand-tag {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-hairline);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-weight: 400;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .brand-tag:hover {
+      border-color: var(--brand-orange);
+      color: var(--brand-orange);
+      background-color: var(--brand-orange-tint);
+    }
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 960px) {
+      .header-nav {
+        display: flex;
+      }
+    }
+
+    .header-nav a {
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.18s ease;
+    }
+
+    .header-nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--brand-orange);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.22s var(--ease-out-expo);
+    }
+
+    .header-nav a:hover,
+    .header-nav a.active {
+      color: var(--brand-orange);
+    }
+
+    .header-nav a:hover::after,
+    .header-nav a.active::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: #FFFFFF;
+      color: var(--text-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .mobile-menu-btn:hover {
+      border-color: var(--border-accent);
+      background-color: var(--bg-subtle);
+    }
+
+    @media (min-width: 960px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      background-color: #FFFFFF;
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 16px 20px 20px 20px;
+      box-shadow: 0 12px 28px rgba(17, 17, 17, 0.08);
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-nav-drawer.open {
+      display: flex;
+      animation: panelSwitchIn 0.22s var(--ease-out-expo);
+    }
+
+    @media (min-width: 960px) {
+      .mobile-nav-drawer {
+        display: none !important;
+      }
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 10px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: color 0.15s ease, padding-left 0.15s ease;
+    }
+
+    .mobile-nav-link:hover {
+      color: var(--brand-orange);
+      padding-left: 14px;
+    }
+
+    .mobile-nav-link:last-of-type {
+      border-bottom: none;
+    }
+
+    @media (max-width: 460px) {
+      .brand-tag {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       1. FULL-VIEWPORT SPLIT HERO
+       ========================================================================== */
+    .hero-section {
+      margin-top: 60px;
+      padding-top: 28px;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-section {
+        margin-top: 64px;
+        min-height: calc(100vh - 64px);
+        padding-top: 40px;
+        padding-bottom: 40px;
+      }
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+      width: 100%;
+    }
+
+    @media (min-width: 960px) {
+      .hero-split {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 44px;
+      }
+    }
+
+    .hero-copy {
+      text-align: left;
+      min-width: 0;
+    }
+
+    @media (max-width: 767px) {
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        padding-top: 30px;
+        padding-bottom: 18px;
+      }
+
+      .hero-copy .eyebrow {
+        margin-bottom: 0;
+      }
+
+      .hero-copy .h1 {
+        font-size: clamp(2.15rem, 6.2vw, 2.5rem);
+        line-height: 1.24;
+        margin: 1rem 0;
+      }
+
+      .hero-copy .lead {
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 10px;
+        font-size: 0.84rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .hero-copy .lead {
+        margin: 16px 0 24px 0;
+      }
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+    }
+
+    .pricing-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 768px) {
+      .pricing-hint {
+        font-size: 0.8125rem;
+      }
+    }
+
+    .pricing-hint svg {
+      color: var(--brand-orange);
+      flex-shrink: 0;
+    }
+
+    /* Right-side Hero Transformation Graphic */
+    .hero-graphic-card {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      min-width: 0;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hero-graphic-card:hover {
+      border-color: #F4A37E;
+      box-shadow: 0 12px 30px rgba(242, 101, 34, 0.06);
+    }
+
+    @media (min-width: 640px) {
+      .hero-graphic-card {
+        padding: 24px;
+      }
+    }
+
+    .chaos-cluster {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .chaos-cluster {
+        gap: 12px;
+      }
+    }
+
+    .chaos-node {
+      background-color: #FFFFFF;
+      border: 1px dashed #D4D4D4;
+      border-radius: var(--radius-md);
+      padding: 11px;
+      min-width: 0;
+      transition: transform 0.22s var(--ease-spring), border-color 0.2s ease;
+    }
+
+    .chaos-node:hover {
+      transform: translateY(-2px);
+      border-color: #B8B8B8;
+    }
+
+    @media (min-width: 640px) {
+      .chaos-node {
+        padding: 13px;
+      }
+    }
+
+    .chaos-node-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .chaos-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-muted);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .chaos-icon {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    .chaos-tag {
+      font-size: 0.625rem;
+      font-weight: 500;
+      color: var(--status-red-text);
+      background-color: var(--status-red-bg);
+      border: 1px solid var(--status-red-border);
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 640px) {
+      .chaos-tag {
+        font-size: 0.6875rem;
+        padding: 2px 7px;
+      }
+    }
+
+    .chaos-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 640px) {
+      .chaos-title {
+        font-size: 0.8125rem;
+      }
+    }
+
+    .chaos-sub {
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    @media (min-width: 640px) {
+      .chaos-sub {
+        font-size: 0.75rem;
+      }
+    }
+
+    .transform-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    @media (min-width: 640px) {
+      .transform-connector {
+        margin: 14px 0;
+      }
+    }
+
+    .connector-line {
+      flex: 1;
+      height: 1px;
+      background-color: var(--border-accent);
+    }
+
+    .connector-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: var(--brand-orange);
+      color: #FFFFFF;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(242, 101, 34, 0.2);
+    }
+
+    .connector-badge svg {
+      animation: subtleFloat 2.4s ease-in-out infinite;
+    }
+
+    @media (min-width: 640px) {
+      .connector-badge {
+        font-size: 0.75rem;
+        padding: 4px 12px;
+      }
+    }
+
+    .portal-unified-node {
+      background-color: #FFFFFF;
+      border: 1px solid var(--brand-orange);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+    }
+
+    .hero-graphic-card:hover .portal-unified-node {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(242, 101, 34, 0.08);
+    }
+
+    @media (min-width: 640px) {
+      .portal-unified-node {
+        padding: 14px;
+      }
+    }
+
+    .portal-unified-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .portal-unified-header .status-approved {
+      animation: liveDotPulse 2.8s infinite;
+    }
+
+    .portal-mini-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .portal-mini-pillars {
+        gap: 8px;
+      }
+    }
+
+    .mini-pillar-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 7px 4px;
+      text-align: center;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .mini-pillar-box:hover {
+      border-color: var(--border-accent);
+      background-color: var(--brand-orange-tint);
+      transform: translateY(-2px);
+    }
+
+    .mini-pillar-box svg {
+      margin: 0 auto 3px auto;
+      color: var(--brand-orange);
+    }
+
+    .mini-pillar-box span {
+      display: block;
+      font-size: 0.625rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    @media (min-width: 640px) {
+      .mini-pillar-box span {
+        font-size: 0.6875rem;
+      }
+    }
+
+    /* ==========================================================================
+       1B. VISUAL PROBLEM VS SOLUTION
+       ========================================================================== */
+    .pvs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .pvs-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+    }
+
+    .pvs-card {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background-color: #FFFFFF;
+      min-width: 0;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pvs-card:hover {
+      box-shadow: 0 8px 24px rgba(17, 17, 17, 0.04);
+    }
+
+    @media (min-width: 640px) {
+      .pvs-card {
+        padding: 24px;
+      }
+    }
+
+    .pvs-card.solution {
+      background-color: var(--bg-cream);
+      border-color: var(--border-accent);
+    }
+
+    .pvs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .pvs-card.solution .pvs-header {
+      border-bottom-color: var(--border-accent);
+    }
+
+    .pvs-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pvs-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease;
+    }
+
+    .pvs-row:hover {
+      transform: translateX(3px);
+    }
+
+    .pvs-card.solution .pvs-row {
+      background-color: #FFFFFF;
+      border-color: var(--border-accent);
+    }
+
+    .pvs-row-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .pvs-row:hover .pvs-row-icon {
+      transform: scale(1.06);
+    }
+
+    @media (min-width: 640px) {
+      .pvs-row-icon {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    .pvs-card.solution .pvs-row-icon {
+      background-color: var(--brand-orange-tint);
+      border-color: var(--border-accent);
+      color: var(--brand-orange);
+    }
+
+    .pvs-row-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .pvs-row-sub {
+      font-size: 0.6875rem;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 640px) {
+      .pvs-row-sub {
+        font-size: 0.75rem;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .pvs-row-sub {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       2. TOUCH THE SCHOOL ON PAIN WITH NUMBERS
+       ========================================================================== */
+    .pain-metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .pain-metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .pain-stat-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.22s var(--ease-spring), box-shadow 0.22s ease;
+    }
+
+    @media (min-width: 768px) {
+      .pain-stat-card {
+        padding: 22px 20px;
+      }
+      .pain-stat-card:hover {
+        border-color: var(--border-accent);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(17, 17, 17, 0.045);
+      }
+    }
+
+    .pain-card-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pain-expand-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: transform 0.25s var(--ease-spring), border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .pain-number {
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--brand-orange);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (min-width: 768px) {
+      .pain-number {
+        font-size: 2.25rem;
+        margin-bottom: 10px;
+      }
+    }
+
+    .pain-stat-card p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    @media (min-width: 768px) {
+      .pain-stat-card p {
+        font-size: 0.9375rem;
+        margin-top: 8px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .pain-stat-card {
+        cursor: pointer;
+      }
+
+      .pain-expand-toggle {
+        display: inline-flex;
+      }
+
+      .pain-stat-card p {
+        display: none;
+        padding-top: 10px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .pain-stat-card.expanded {
+        border-color: var(--border-accent);
+      }
+
+      .pain-stat-card.expanded p {
+        display: block;
+        animation: panelSwitchIn 0.22s var(--ease-out-expo);
+      }
+
+      .pain-stat-card.expanded .pain-expand-toggle {
+        transform: rotate(180deg);
+        border-color: var(--border-accent);
+        color: var(--brand-orange);
+        background-color: var(--brand-orange-tint);
+      }
+    }
+
+    /* ==========================================================================
+       3. PRESENT THE SOLUTION: 3 PILLARS WITH REAL PRODUCT SCREENSHOTS
+       ========================================================================== */
+    .showcase-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    @media (min-width: 960px) {
+      .showcase-stack {
+        gap: 76px;
+      }
+    }
+
+    .showcase-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .showcase-row {
+        grid-template-columns: 6fr 6fr;
+        gap: 44px;
+      }
+
+      .showcase-row.reverse .showcase-copy {
+        order: 2;
+      }
+
+      .showcase-row.reverse .showcase-visual {
+        order: 1;
+      }
+    }
+
+    .showcase-copy, .showcase-visual {
+      min-width: 0;
+    }
+
+    .pillar-tag {
+      display: inline-block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-orange);
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .pillar-tag {
+        font-size: 0.75rem;
+      }
+    }
+
+    .screenshot-stage {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .screenshot-stage:hover {
+      border-color: #F4A37E;
+      box-shadow: 0 14px 32px rgba(242, 101, 34, 0.08);
+      transform: translateY(-2px);
+    }
+
+    @media (min-width: 640px) {
+      .screenshot-stage {
+        padding: 18px;
+      }
+    }
+
+    .screenshot-frame {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(17, 17, 17, 0.04);
+    }
+
+    .screenshot-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* ==========================================================================
+       5. VALUE PROP & OUTCOMES (SCOPED PRODUCT-LED TABBED REDESIGN)
+       ========================================================================== */
+    .ac-outcomes-tabs-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 768px) {
+      .ac-outcomes-tabs-wrap {
+        margin-bottom: 48px;
+      }
+    }
+
+    .ac-outcomes-tablist {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      gap: 4px;
+      max-width: 100%;
+    }
+
+    .ac-outcomes-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    @media (min-width: 640px) {
+      .ac-outcomes-tab {
+        padding: 9px 24px;
+        font-size: 0.875rem;
+      }
+    }
+
+    .ac-outcomes-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .ac-outcomes-tab:focus-visible {
+      outline: 2px solid var(--brand-orange);
+      outline-offset: 2px;
+    }
+
+    .ac-outcomes-tab[aria-selected="true"] {
+      background-color: #FFFFFF;
+      color: var(--text-primary);
+      font-weight: 600;
+      border-color: var(--border-hairline);
+      box-shadow: 0 2px 8px rgba(17, 17, 17, 0.05);
+    }
+
+    .ac-outcomes-tab[aria-selected="true"] .ac-tab-dot {
+      background-color: var(--brand-orange);
+    }
+
+    .ac-tab-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #D4D4D4;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .ac-outcomes-panel {
+      display: none;
+    }
+
+    .ac-outcomes-panel.is-active {
+      display: block;
+      animation: panelSwitchIn 0.28s var(--ease-out-expo) both;
+    }
+
+    .ac-outcomes-stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .ac-outcomes-stage {
+        grid-template-columns: 5fr 7fr;
+        gap: 48px;
+      }
+    }
+
+    .ac-outcomes-copy {
+      min-width: 0;
+    }
+
+    .ac-outcomes-kicker {
+      display: inline-block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--brand-orange);
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .ac-outcomes-kicker {
+        font-size: 0.75rem;
+      }
+    }
+
+    .ac-outcomes-title {
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .ac-outcomes-title {
+        font-size: 1.85rem;
+      }
+    }
+
+    .ac-outcomes-desc {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .ac-outcomes-desc {
+        font-size: 1rem;
+      }
+    }
+
+    .ac-outcomes-checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ac-outcomes-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .ac-check-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      background-color: var(--brand-orange-tint);
+      border: 1px solid var(--border-accent);
+      color: var(--brand-orange);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ac-outcomes-visual {
+      min-width: 0;
+    }
+
+    @media (max-width: 640px) {
+      .ac-outcomes-visual {
+        display: none;
+      }
+    }
+
+    .ac-outcomes-frame-wrap {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .ac-outcomes-frame-wrap {
+        padding: 20px;
+      }
+    }
+
+    .ac-outcomes-frame {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(17, 17, 17, 0.04);
+    }
+
+    .ac-outcomes-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Minimal Bottom Strip: More than just staying connected */
+    .ac-collective-strip {
+      margin-top: 56px;
+      padding-top: 44px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .ac-collective-strip {
+        margin-top: 72px;
+        padding-top: 56px;
+      }
+    }
+
+    .ac-collective-heading {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 768px) {
+      .ac-collective-heading {
+        font-size: 1.5rem;
+        margin-bottom: 40px;
+      }
+    }
+
+    .ac-collective-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .ac-collective-row {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+    }
+
+    .ac-collective-pillar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .ac-collective-pillar {
+        background-color: var(--bg-cream);
+        border: 1px solid var(--border-accent);
+        border-radius: var(--radius-lg);
+        padding: 12px;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease-spring);
+      }
+    }
+
+
+    .ac-collective-icon {
+      color: var(--brand-orange);
+      margin-bottom: 12px;
+    }
+
+    .ac-collective-pillar h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .ac-collective-pillar p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       6. CONTRAST AGAINST TRADITIONAL METHODS (REFINED ALIGNMENT & WIDTHS)
+       ========================================================================== */
+    .comparison-wrap {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background-color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(17, 17, 17, 0.025);
+    }
+
+    .comparison-table {
+      width: 100%;
+      min-width: 540px;
+      table-layout: fixed;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.8125rem;
+    }
+
+    @media (min-width: 768px) {
+      .comparison-table {
+        font-size: 0.875rem;
+      }
+    }
+
+    .comparison-table col.col-area {
+      width: 24%;
+    }
+
+    .comparison-table col.col-legacy {
+      width: 38%;
+    }
+
+    .comparison-table col.col-platform {
+      width: 38%;
+    }
+
+    .comparison-table th {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      font-weight: 600;
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    .comparison-table th.highlight-col {
+      background-color: var(--bg-cream);
+      color: var(--brand-orange);
+      border-left: 1px solid var(--border-accent);
+    }
+
+    .comparison-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      vertical-align: middle;
+      line-height: 1.45;
+      transition: background-color 0.15s ease;
+    }
+
+    .comparison-table tbody tr:hover td {
+      background-color: var(--bg-subtle);
+    }
+
+    .comparison-table tbody tr:hover td.highlight-col {
+      background-color: var(--brand-orange-tint);
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comparison-table td:first-child {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .comparison-table td.highlight-col {
+      background-color: #FFFDFB;
+      color: var(--text-primary);
+      font-weight: 500;
+      border-left: 1px solid var(--border-accent);
+    }
+
+    .cmp-pill-no,
+    .cmp-pill-yes {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .cmp-pill-no {
+      color: var(--text-muted);
+    }
+
+    .cmp-pill-no svg {
+      color: #DC2626;
+      flex-shrink: 0;
+    }
+
+    .cmp-pill-yes {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .cmp-pill-yes svg {
+      color: var(--brand-orange);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       7. TESTIMONIALS: CAROUSEL ON MOBILE, 3-COLUMN GRID ON DESKTOP
+       ========================================================================== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 859px) {
+      .testimonials-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 14px;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+      }
+
+      .testimonials-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .testimonial-card {
+        flex: 0 0 88%;
+        scroll-snap-align: center;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .testimonials-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .testimonial-carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 860px) {
+      .testimonial-carousel-controls {
+        display: none;
+      }
+    }
+
+    .carousel-arrow-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background-color: #FFFFFF;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .carousel-arrow-btn:hover {
+      border-color: var(--brand-orange);
+      color: var(--brand-orange);
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background-color: var(--border-hairline);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.25s var(--ease-spring), background-color 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      width: 20px;
+      background-color: var(--brand-orange);
+    }
+
+    .testimonial-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.22s ease, transform 0.22s var(--ease-spring), box-shadow 0.22s ease;
+    }
+
+    @media (min-width: 860px) {
+      .testimonial-card:hover {
+        border-color: var(--border-accent);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(17, 17, 17, 0.045);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .testimonial-card {
+        padding: 22px;
+        gap: 18px;
+      }
+    }
+
+    .impact-pill {
+      display: inline-block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--brand-orange);
+      background-color: var(--brand-orange-tint);
+      border: 1px solid var(--border-accent);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .impact-pill {
+        font-size: 0.75rem;
+        padding: 4px 10px;
+        margin-bottom: 12px;
+      }
+    }
+
+    .testimonial-quote {
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    @media (min-width: 768px) {
+      .testimonial-quote {
+        font-size: 0.9375rem;
+      }
+    }
+
+    .testimonial-author {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-initials {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-accent);
+      color: var(--brand-orange);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .author-role {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       7B. JOURNEY AHEAD FLOWCHART
+       ========================================================================== */
+    .journey-flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .journey-flow {
+        grid-template-columns: 1fr auto 1fr auto 1fr;
+        align-items: center;
+        gap: 14px;
+      }
+    }
+
+    .journey-node {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      text-align: left;
+      height: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.2s ease, transform 0.22s var(--ease-spring), box-shadow 0.22s ease;
+    }
+
+    @media (min-width: 768px) {
+      .journey-node {
+        display: block;
+        text-align: center;
+        padding: 20px 18px;
+      }
+      .journey-node:hover {
+        border-color: var(--border-accent);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(17, 17, 17, 0.04);
+      }
+    }
+
+    .journey-node.live {
+      background-color: var(--bg-cream);
+      border-color: var(--border-accent);
+    }
+
+    @media (max-width: 767px) {
+      .journey-node:not(.journey-step-reverse) .journey-icon {
+        order: 1;
+        margin: 0;
+        width: 46px;
+        height: 46px;
+        flex-shrink: 0;
+      }
+
+      .journey-node:not(.journey-step-reverse) .journey-text-body {
+        order: 2;
+        flex: 1;
+      }
+
+      .journey-node.journey-step-reverse .journey-text-body {
+        order: 1;
+        flex: 1;
+        text-align: left;
+      }
+
+      .journey-node.journey-step-reverse .journey-icon {
+        order: 2;
+        margin: 0;
+        width: 46px;
+        height: 46px;
+        flex-shrink: 0;
+      }
+    }
+
+    .journey-step-pill {
+      display: inline-block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--brand-orange);
+      background-color: var(--brand-orange-tint);
+      border: 1px solid var(--border-accent);
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 767px) {
+      .journey-step-pill {
+        display: none;
+      }
+    }
+
+    .journey-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      color: var(--brand-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px auto;
+      transition: transform 0.22s var(--ease-spring);
+    }
+
+    .journey-node:hover .journey-icon {
+      transform: scale(1.06);
+    }
+
+    .journey-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .journey-node.live .journey-icon {
+      background-color: var(--brand-orange);
+      border-color: var(--brand-orange);
+      color: #FFFFFF;
+    }
+
+    .journey-node .h3 {
+      font-size: 0.9375rem;
+    }
+
+    @media (min-width: 640px) {
+      .journey-node .h3 {
+        font-size: 1.0625rem;
+      }
+    }
+
+    .journey-node p {
+      font-size: 0.8125rem !important;
+      line-height: 1.45;
+    }
+
+    .journey-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-orange);
+      padding: 2px 0;
+    }
+
+    .journey-arrow svg {
+      width: 18px;
+      height: 18px;
+      transform: rotate(90deg);
+    }
+
+    @media (min-width: 768px) {
+      .journey-arrow svg {
+        width: 22px;
+        height: 22px;
+        transform: rotate(0deg);
+      }
+    }
+
+    /* ==========================================================================
+       8. DEMO BOOKING SECTION
+       ========================================================================== */
+    .demo-section {
+      padding-top: 64px;
+      padding-bottom: 64px;
+      background-color: var(--bg-cream);
+    }
+
+    @media (min-width: 768px) {
+      .demo-section {
+        padding-top: 84px;
+        padding-bottom: 84px;
+      }
+    }
+
+    .demo-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .demo-box {
+        grid-template-columns: 1fr 1.05fr;
+        gap: 44px;
+      }
+    }
+
+    .direct-contact-card {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-accent);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .direct-contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .direct-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      transition: border-color 0.15s ease, color 0.15s ease, transform 0.18s var(--ease-spring);
+    }
+
+    .direct-link:hover {
+      border-color: var(--brand-orange);
+      color: var(--brand-orange);
+      transform: translateY(-1px);
+    }
+
+    .form-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      min-width: 0;
+      box-shadow: 0 8px 24px rgba(17, 17, 17, 0.035);
+    }
+
+    @media (min-width: 640px) {
+      .form-card {
+        padding: 28px;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background-color: #FFFFFF;
+      color: var(--text-primary);
+      font-size: 0.9375rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--brand-orange);
+      box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.1);
+    }
+
+    .form-input.invalid {
+      border-color: #DC2626;
+      background-color: #FEF2F2;
+    }
+
+    .field-error {
+      display: none;
+      font-size: 0.75rem;
+      color: #DC2626;
+      margin-top: 4px;
+    }
+
+    .field-error.visible {
+      display: block;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .btn.loading .spinner {
+      display: inline-block;
+    }
+
+    .confirmation-state {
+      display: none;
+      text-align: center;
+      padding: 24px 12px;
+    }
+
+    .confirmation-state.visible {
+      display: block;
+      animation: panelSwitchIn 0.3s var(--ease-out-expo);
+    }
+
+    .confirm-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-pill);
+      background-color: var(--status-green-bg);
+      border: 1px solid var(--status-green-border);
+      color: var(--status-green-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px auto;
+    }
+
+    /* ==========================================================================
+       9. MINIMAL FOOTER
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 32px;
+      padding-bottom: 36px;
+      background-color: #FFFFFF;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--brand-orange);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       FIXED MINIMAL HEADER + MOBILE HAMBURGER MENU
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader" role="banner">
+    <div class="container header-inner">
+      <div class="brand-lockup">
+        <a href="#about-platform" class="brand-lockup" aria-label="Alumni Connect Home">
+          <span class="brand-square" aria-hidden="true"></span>
+          <span class="brand-title">Alumni Connect</span>
+        </a>
+        <a href="https://saarrthi.co.in" target="_blank" rel="noopener noreferrer" class="brand-tag">
+          by Saarrthi
+        </a>
+      </div>
+
+      <nav class="header-nav" aria-label="Section navigation">
+        <a href="#how-it-solves" data-nav-target="how-it-solves">How It Works</a>
+        <a href="#outcomes" data-nav-target="outcomes">Outcomes</a>
+        <a href="#testimonials" data-nav-target="testimonials">Testimonials</a>
+      </nav>
+
+      <div class="header-actions-group">
+        <a href="#book-demo" class="btn btn-primary btn-sm">
+          Book a Demo
+        </a>
+        <button type="button" id="mobileHamburgerBtn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg id="hamburgerIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="hamburgerIconClose" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile section navigation">
+    <a href="#how-it-solves" class="mobile-nav-link" onclick="closeMobileMenu()">
+      <span>How It Works</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+    <a href="#outcomes" class="mobile-nav-link" onclick="closeMobileMenu()">
+      <span>Outcomes</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+    <a href="#testimonials" class="mobile-nav-link" onclick="closeMobileMenu()">
+      <span>Schools</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </a>
+    <a href="#book-demo" class="btn btn-primary" style="margin-top: 12px; width: 100%;" onclick="closeMobileMenu()">
+      Book a Demo
+    </a>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- ======================================================================
+         1. FULL-VIEWPORT HERO (LEFT COPY + RIGHT CHAOS-TO-PORTAL GRAPHIC)
+         ====================================================================== -->
+    <section id="about-platform" class="hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-split">
+          <!-- Left Column -->
+          <div class="hero-copy">
+            <div class="eyebrow">
+              Turn your alumni into a connected family
+            </div>
+            <h1 id="hero-heading" class="h1">
+              Is your Alumni scattered across dead WhatsApp groups?
+            </h1>
+            <p class="lead">
+              We help schools and colleges to connect with graduates, manage profiles and reach their entire community in just one-click.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#book-demo" class="btn btn-primary">
+                Book a Demo
+              </a>
+              <a href="#how-it-solves" data-nav-target="how-it-solves" class="btn btn-secondary">
+                Explore Platform
+              </a>
+            </div>
+
+            <div class="pricing-hint">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>A private alumni portal | Managed by your own institution</span>
+            </div>
+            <div class="pricing-hint">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Platform access starts at less than &#8377;5 per alumnus/year</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Minimal Chaos -> Clean Portal Graphic -->
+          <div class="hero-graphic-card" aria-label="Visual showing messy Excel sheets and WhatsApp groups turning into one clean Alumni Connect portal">
+            <div style="font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); margin-bottom: 10px;">
+              How do we help?
+            </div>
+
+            <div class="chaos-cluster">
+              <div class="chaos-node">
+                <div class="chaos-node-top">
+                  <div class="chaos-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                  </div>
+                  <span class="chaos-tag">Outdated</span>
+                </div>
+                <div class="chaos-title">Old Excel Sheets</div>
+                <div class="chaos-sub">Lost &amp; expired numbers</div>
+              </div>
+
+              <div class="chaos-node">
+                <div class="chaos-node-top">
+                  <div class="chaos-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  </div>
+                  <span class="chaos-tag">Buried</span>
+                </div>
+                <div class="chaos-title">WhatsApp Groups</div>
+                <div class="chaos-sub">Noisy chats &amp; lost invites</div>
+              </div>
+            </div>
+
+            <div class="transform-connector" aria-hidden="true">
+              <div class="connector-line"></div>
+              <div class="connector-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                <span>Alumni Connect</span>
+              </div>
+              <div class="connector-line"></div>
+            </div>
+
+            <div class="portal-unified-node">
+              <div class="portal-unified-header">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span class="brand-square" aria-hidden="true"></span>
+                  <strong style="font-size: 0.875rem;">One Private Alumni Portal</strong>
+                </div>
+                <span class="status-pill status-approved">Live &amp; Verified</span>
+              </div>
+
+              <div class="portal-mini-pillars">
+                <div class="mini-pillar-box">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+                  <span>Self-Updated</span>
+                </div>
+                <div class="mini-pillar-box">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <span>Easy Search</span>
+                </div>
+                <div class="mini-pillar-box">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <span>1-Click Reach</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. TOUCH THE SCHOOL ON PAIN WITH NUMBERS & COST TODAY
+         ====================================================================== -->
+    <section id="cost-of-inaction" class="section section-subtle" aria-labelledby="pain-numbers-heading">
+      <div class="container">
+        <div class="section-header-center reveal-on-scroll">
+          <div class="eyebrow">THE HIDDEN YEARLY COST</div>
+          <h2 id="pain-numbers-heading" class="h2">Manual alumni management costs your school ~3.25L every year</h2>
+          <p class="lead">
+            Even without buying software, you are paying heavily in lost staff hours, unreachable graduates, and missed mentorship opportunities.
+          </p>
+        </div>
+
+        <div class="pain-metrics-grid">
+          <!-- Pain Stat 1 -->
+          <div class="pain-stat-card reveal-on-scroll" onclick="togglePainCard(this)" role="button" tabindex="0" aria-expanded="false">
+            <div class="pain-card-header-row">
+              <div>
+                <div class="pain-number" data-count-target="68" data-count-suffix="%">68%</div>
+                <h3 class="h3">Manual records go unusable in 2 years</h3>
+              </div>
+              <span class="pain-expand-toggle" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </div>
+            <p>
+              Students change cities, jobs, and numbers; leaving old details outdated before every alumni meet.
+            </p>
+          </div>
+
+          <!-- Pain Stat 2 -->
+          <div class="pain-stat-card reveal-on-scroll reveal-delay-1" onclick="togglePainCard(this)" role="button" tabindex="0" aria-expanded="false">
+            <div class="pain-card-header-row">
+              <div>
+                <div class="pain-number" data-count-target="240" data-count-suffix="+ hrs">240+ hrs</div>
+                <h3 class="h3">Time lost every year per student coordinator</h3>
+              </div>
+              <span class="pain-expand-toggle" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </div>
+            <p>
+              Staff spend weeks manually compiling lists, calling alumni, and sending messages across WhatsApp groups.
+            </p>
+          </div>
+
+          <!-- Pain Stat 3 -->
+          <div class="pain-stat-card reveal-on-scroll reveal-delay-2" onclick="togglePainCard(this)" role="button" tabindex="0" aria-expanded="false">
+            <div class="pain-card-header-row">
+              <div>
+                <div class="pain-number" data-count-prefix="< " data-count-target="10" data-count-suffix="%">&lt; 10%</div>
+                <h3 class="h3">Announcements get seen in WhatsApp groups</h3>
+              </div>
+              <span class="pain-expand-toggle" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </div>
+            <p>
+              Groups get archived, and 9 out of 10 graduates never see reunion invitations, leaving your meetups empty.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. PRESENT THE SOLUTION: 3 PILLARS WITH REAL PRODUCT SCREENSHOTS
+         ====================================================================== -->
+    <section id="how-it-solves" class="section" aria-labelledby="solution-heading">
+      <div class="container">
+        <div class="section-header-center reveal-on-scroll">
+          <div class="eyebrow">HOW ALUMNI CONNECT SOLVES IT</div>
+          <h2 id="solution-heading" class="h2">Three pillars that turn dead network into an active community</h2>
+        </div>
+
+        <div class="showcase-stack">
+
+          <!-- PILLAR 1: SEAMLESS SELF-UPDATING ACCESS -->
+          <div class="showcase-row reveal-on-scroll">
+            <div class="showcase-copy">
+              <span class="pillar-tag">01 &middot; Organizes Old Database</span>
+              <h3 class="h2">Private Portal &amp; Lifetime Self-Service Profiles</h3>
+              <ul class="check-list">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Alumni can easily search and filter profiles by job, city, or batch</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Graduates get lifetime access to update their own profile details</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>We help you migrate your existing alumni data during setup</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="showcase-visual">
+              <div class="screenshot-stage">
+                <div class="screenshot-frame">
+                  <img
+                    src="Pillar-1-alumni-connect.png"
+                    alt="Alumni Connect Directory Search and Multi-Filter View showing verified alumni profiles"
+                    class="screenshot-img"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PILLAR 2: ADMIN CONTROL & BULK BROADCASTS -->
+          <div class="showcase-row reverse reveal-on-scroll">
+            <div class="showcase-copy">
+              <span class="pillar-tag">02 &middot; Replaces Noisy WhatsApp Groups</span>
+              <h3 class="h2">School Admin Console &amp; Bulk Email Announcements</h3>
+              <ul class="check-list">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Schools can assign admins to check, verify, and approve sign-ups</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Send direct email updates to graduates about events and meetups at once</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>100% lifetime data access: 1-click CSV download anytime</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="showcase-visual">
+              <div class="screenshot-stage">
+                <div class="screenshot-frame">
+                  <img
+                    src="Pillar-2-alumni-connect.png"
+                    alt="Alumni Connect School Admin Dashboard showing seat usage, approval workflows, and bulk outreach email composer"
+                    class="screenshot-img"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PILLAR 3: PEER UPVOTES & MONTHLY LEADERBOARDS -->
+          <div class="showcase-row reveal-on-scroll">
+            <div class="showcase-copy">
+              <span class="pillar-tag">03 &middot; Keeps the Network Active All Year</span>
+              <h3 class="h2">Peer Upvotes &amp; Monthly Mentorship Leaderboards</h3>
+              <ul class="check-list">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Graduates upvote seniors who offer job referrals, advice, or introductions</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Monthly recognition highlights top helpers automatically</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Builds natural alumni pride without school staff chasing participation</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="showcase-visual">
+              <div class="screenshot-stage">
+                <div class="screenshot-frame">
+                  <img
+                    src="Pillar-3-alumni-connect.png"
+                    alt="Alumni Connect Monthly Mentorship Leaderboard with peer upvotes"
+                    class="screenshot-img"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. VALUE PROP & OUTCOMES (REDESIGNED PRODUCT-LED TWO-TAB SECTION)
+         ====================================================================== -->
+    <section id="outcomes" class="section" aria-labelledby="outcomes-heading">
+      <div class="container">
+        <div class="section-header-center reveal-on-scroll" style="margin-bottom: 28px;">
+          <div class="eyebrow">CLEAR VALUE &amp; RESULTS</div>
+          <h2 id="outcomes-heading" class="h2">One Platform. Two Better Experiences.</h2>
+          <p class="lead">
+            Designed to bring institutions and their alumni closer together.
+          </p>
+        </div>
+
+        <!-- Audience Switcher Tabs -->
+        <div class="ac-outcomes-tabs-wrap reveal-on-scroll">
+          <div class="ac-outcomes-tablist" role="tablist" aria-label="Select audience experience">
+            <button
+              type="button"
+              id="ac-tab-schools"
+              class="ac-outcomes-tab"
+              role="tab"
+              aria-selected="true"
+              aria-controls="ac-panel-schools"
+              tabindex="0"
+            >
+              <span class="ac-tab-dot" aria-hidden="true"></span>
+              <span>For Schools &amp; Colleges</span>
+            </button>
+            <button
+              type="button"
+              id="ac-tab-alumni"
+              class="ac-outcomes-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="ac-panel-alumni"
+              tabindex="-1"
+            >
+              <span class="ac-tab-dot" aria-hidden="true"></span>
+              <span>For Alumni</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 1 Panel: For Schools & Colleges (Selected by Default) -->
+        <div
+          id="ac-panel-schools"
+          class="ac-outcomes-panel is-active"
+          role="tabpanel"
+          aria-labelledby="ac-tab-schools"
+        >
+          <div class="ac-outcomes-stage">
+            <div class="ac-outcomes-copy">
+              <span class="ac-outcomes-kicker">For Schools &amp; Colleges</span>
+              <h3 class="ac-outcomes-title">Your entire alumni network. Under your control.</h3>
+              <p class="ac-outcomes-desc">
+                Manage, verify and engage your alumni from one place.
+              </p>
+
+              <ul class="ac-outcomes-checklist">
+                <li>
+                  <span class="ac-check-badge" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Centralized alumni database</span>
+                </li>
+                <li>
+                  <span class="ac-check-badge" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Self-updating records</span>
+                </li>
+                <li>
+                  <span class="ac-check-badge" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Lifetime data access &amp; security</span>
+                </li>
+                <li>
+                  <span class="ac-check-badge" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Bulk announcements &amp; outreach</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="ac-outcomes-visual">
+              <div class="ac-outcomes-frame-wrap">
+                <div class="ac-outcomes-frame">
+                  <img
+                    src="Pillar-2-alumni-connect.png"
+                    alt="Alumni Connect Admin Dashboard showing verified alumni registrations, approval controls, and bulk outreach"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2 Panel: For Alumni -->
+        <div
+          id="ac-panel-alumni"
+          class="ac-outcomes-panel"
+          role="tabpanel"
+          aria-labelledby="ac-tab-alumni"
+          hidden
+        >
+          <div class="ac-outcomes-stage">
+            <div class="ac-outcomes-copy">
+              <span class="ac-outcomes-kicker">For Alumni</span>
+              <h3 class="ac-outcomes-title">Your batchmates. Just a search away.</h3>
+              <p class="ac-outcomes-desc">
+                Reconnect with classmates, discover opportunities and build meaningful connections.
+              </p>
+
+              <ul class="ac-outcomes-checklist">
+                <li>
+                  <span class="ac-check-badge" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Search alumni in seconds</span>
+                </li>
+                <li>
+                  <span class="ac-check-badge" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Keep profiles easily updated</span>
+                </li>
+                <li>
+                  <span class="ac-check-badge" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Discover mentors and seniors</span>
+                </li>
+                <li>
+                  <span class="ac-check-badge" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>Connect privately through socials</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="ac-outcomes-visual">
+              <div class="ac-outcomes-frame-wrap">
+                <div class="ac-outcomes-frame">
+                  <img
+                    src="Pillar-1-alumni-connect.png"
+                    alt="Alumni Connect Member Directory showing searchable batchmates filtered by city, batch, and profession"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal Bottom Benefits Strip -->
+        <div class="ac-collective-strip reveal-on-scroll">
+          <h3 class="ac-collective-heading">Long-term ROI for Organizations</h3>
+
+          <div class="ac-collective-row">
+            <div class="ac-collective-pillar">
+              <div class="ac-collective-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <h3>Better Student Guidance</h3>
+              <p>Alumni happilly gives free mentorship to the next generation.</p>
+            </div>
+
+            <div class="ac-collective-pillar">
+              <div class="ac-collective-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3>Better Career Outcomes</h3>
+              <p>Referrals from stronger reunions yield better results.</p>
+            </div>
+
+            <div class="ac-collective-pillar">
+              <div class="ac-collective-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3>A Stronger Organization</h3>
+              <p>Active alumni strengthens brand name & boosts admissions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. CONTRAST BENEFITS AGAINST TRADITIONAL METHODS
+         ====================================================================== -->
+    <section id="comparison" class="section section-subtle" aria-labelledby="comparison-heading">
+      <div class="container">
+        <div class="section-header-center reveal-on-scroll">
+          <div class="eyebrow">WHY SCHOOLS SWITCH</div>
+          <h2 id="comparison-heading" class="h2">Alumni Connect vs. Excel &amp; WhatsApp</h2>
+        </div>
+
+        <div class="comparison-wrap reveal-on-scroll">
+          <table class="comparison-table" aria-label="Comparison between traditional alumni management methods and Alumni Connect">
+            <colgroup>
+              <col class="col-area" />
+              <col class="col-legacy" />
+              <col class="col-platform" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Area</th>
+                <th scope="col">Excel &amp; WhatsApp</th>
+                <th scope="col" class="highlight-col">Alumni Connect</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Profile Updates</td>
+                <td>
+                  <div class="cmp-pill-no">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <span>Manual staff follow-ups</span>
+                  </div>
+                </td>
+                <td class="highlight-col">
+                  <div class="cmp-pill-yes">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Easy self-updates</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Peer Search</td>
+                <td>
+                  <div class="cmp-pill-no">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <span>No batch/city filters</span>
+                  </div>
+                </td>
+                <td class="highlight-col">
+                  <div class="cmp-pill-yes">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Fast batch, city &amp; job filters</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Announcements</td>
+                <td>
+                  <div class="cmp-pill-no">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <span>Buried in chat spam</span>
+                  </div>
+                </td>
+                <td class="highlight-col">
+                  <div class="cmp-pill-yes">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Built-in bulk email reach</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Activity</td>
+                <td>
+                  <div class="cmp-pill-no">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <span>Quiet between reunions</span>
+                  </div>
+                </td>
+                <td class="highlight-col">
+                  <div class="cmp-pill-yes">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Peer upvotes &amp; leaderboards</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Cost of Maintenance</td>
+                <td>
+                  <div class="cmp-pill-no">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <span>~3.25L per year</span>
+                  </div>
+                </td>
+                <td class="highlight-col">
+                  <div class="cmp-pill-yes">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Starts &lt;&#8377;5/yr per member</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Control &amp; Ownership</td>
+                <td>
+                  <div class="cmp-pill-no">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <span>Managed locally by staff</span>
+                  </div>
+                </td>
+                <td class="highlight-col">
+                  <div class="cmp-pill-yes">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Lifetime free data access</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. TESTIMONIALS: CAROUSEL ON MOBILE, 3-CARD GRID ON DESKTOP
+         ====================================================================== -->
+    <section id="testimonials" class="section" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="section-header-center reveal-on-scroll">
+          <div class="eyebrow">SCHOOL &amp; CAMPUS STORIES</div>
+          <h2 id="testimonials-heading" class="h2">How schools are turning old lists into active alumni chapters</h2>
+        </div>
+
+        <div class="testimonials-grid" id="testimonialsCarousel">
+          <!-- Testimonial 1 -->
+          <article class="testimonial-card reveal-on-scroll">
+            <div>
+              <span class="impact-pill">400+ Alumni Verified in 3 Weeks</span>
+              <p class="testimonial-quote">
+                “For years our alumni records lived across six different teachers' Excel files. Alumni Connect helped us onboard 400 graduates within 48 hours.”
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-initials" aria-hidden="true">AB</div>
+              <div>
+                <div class="author-name">Archit Bhardwaj</div>
+                <div class="author-role">Principal, St. Angels School (Rohini)</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Testimonial 2 -->
+          <article class="testimonial-card reveal-on-scroll reveal-delay-1">
+            <div>
+              <span class="impact-pill">3x Career-Day Speaker Turnout</span>
+              <p class="testimonial-quote">
+                “Before Alumni Connect, finding alumni meant endless phone calls. Now our coordinators can search and invite mentors in seconds.”
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-initials" aria-hidden="true">VK</div>
+              <div>
+                <div class="author-name">Dr. Vikramaditya Kulkarni</div>
+                <div class="author-role">Dean (Noida based School)</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Testimonial 3 -->
+          <article class="testimonial-card reveal-on-scroll reveal-delay-2">
+            <div>
+              <span class="impact-pill">Zero WhatsApp Group Fatigue</span>
+              <p class="testimonial-quote">
+                “We lacked a proper channel to send meetup-invites to our alumni. Sending one clean email update now reaches every alumni right away.”
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-initials" aria-hidden="true">SD</div>
+              <div>
+                <div class="author-name">Sunita Deshmukh</div>
+                <div class="author-role">Alumni Head (Gurugram based School)</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Mobile Carousel Controls -->
+        <div class="testimonial-carousel-controls" aria-label="Testimonial carousel controls">
+          <button type="button" class="carousel-arrow-btn" onclick="stepTestimonialCarousel(-1)" aria-label="Previous testimonial">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="carousel-dots" id="testimonialDots">
+            <button type="button" class="carousel-dot active" onclick="goToTestimonialSlide(0)" aria-label="Slide 1"></button>
+            <button type="button" class="carousel-dot" onclick="goToTestimonialSlide(1)" aria-label="Slide 2"></button>
+            <button type="button" class="carousel-dot" onclick="goToTestimonialSlide(2)" aria-label="Slide 3"></button>
+          </div>
+          <button type="button" class="carousel-arrow-btn" onclick="stepTestimonialCarousel(1)" aria-label="Next testimonial">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7B. JOURNEY AHEAD FLOWCHART
+         ====================================================================== -->
+    <section id="journey-ahead" class="section section-subtle" aria-labelledby="journey-heading">
+      <div class="container">
+        <div class="section-header-center reveal-on-scroll" style="margin-bottom: 32px;">
+          <div class="eyebrow">THE JOURNEY AHEAD</div>
+          <h2 id="journey-heading" class="h2">Go live in three simple steps</h2>
+        </div>
+
+        <div class="journey-flow" role="list">
+          <!-- Step 1 -->
+          <div class="journey-node reveal-on-scroll" role="listitem">
+            <div class="journey-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="journey-text-body">
+              <span class="journey-step-pill">Step 01</span>
+              <h3 class="h3">Onboarding</h3>
+              <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-top: 4px;">Pay one-time fee &amp; set up admin roles</p>
+            </div>
+          </div>
+
+          <div class="journey-arrow" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="journey-node journey-step-reverse reveal-on-scroll reveal-delay-1" role="listitem">
+            <div class="journey-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <div class="journey-text-body">
+              <span class="journey-step-pill">Step 02</span>
+              <h3 class="h3">Initial Setup</h3>
+              <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-top: 4px;">Complete data migration by our team</p>
+            </div>
+          </div>
+
+          <div class="journey-arrow" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="journey-node live reveal-on-scroll reveal-delay-2" role="listitem">
+            <div class="journey-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <div class="journey-text-body">
+              <span class="journey-step-pill">Step 03</span>
+              <h3 class="h3">Roll out platform</h3>
+              <p style="font-size: 0.8125rem; color: var(--text-secondary); margin-top: 4px;">Share private invite link &amp; go live with alumni</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. CTA: HIGH-CONVERSION DEMO BOOKING SECTION
+         ====================================================================== -->
+    <section id="book-demo" class="demo-section" aria-labelledby="demo-heading">
+      <div class="container">
+        <div class="demo-box">
+          <!-- Left Column -->
+          <div class="reveal-on-scroll">
+            <div class="eyebrow">15-MINUTE LIVE WALKTHROUGH</div>
+            <h2 id="demo-heading" class="h2">See Alumni Connect live for your school</h2>
+
+            <ul class="check-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Live walkthrough tailored to your school</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Complete setup &amp; Excel/CSV data move explained</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Platform access starts at less than &#8377;5 per alumnus/year</span>
+              </li>
+            </ul>
+
+            <div class="direct-contact-card">
+              <div>Prefer reaching out directly? <strong>Rishabh Sharma</strong></div>
+              <div class="direct-contact-links">
+                <a href="tel:+919810974035" class="direct-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  +91 981 097 4035
+                </a>
+                <a href="mailto:rishabh@saarrthi.co.in?subject=Alumni%20Connect%20Demo%20Request" class="direct-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  rishabh@saarrthi.co.in
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Lead Capture Form -->
+          <div class="form-card reveal-on-scroll reveal-delay-1">
+            <form id="demoBookingForm" novalidate>
+              <div class="form-group">
+                <label for="fullName" class="form-label">Full Name *</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  class="form-input"
+                  placeholder="Dr. Meenakshi Sharma"
+                  required
+                  autocomplete="name"
+                />
+                <div class="field-error" id="error-fullName">Please enter your full name.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="workEmail" class="form-label">Work / School Email *</label>
+                <input
+                  type="email"
+                  id="workEmail"
+                  name="workEmail"
+                  class="form-input"
+                  placeholder="principal@yourschool.edu.in"
+                  required
+                  autocomplete="email"
+                />
+                <div class="field-error" id="error-workEmail">Please enter a valid work or school email address.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="phoneNumber" class="form-label">Phone / WhatsApp Number *</label>
+                <input
+                  type="tel"
+                  id="phoneNumber"
+                  name="phoneNumber"
+                  class="form-input"
+                  placeholder="+91 98XXX XXXXX"
+                  required
+                  autocomplete="tel"
+                />
+                <div class="field-error" id="error-phoneNumber">Please enter a valid phone or WhatsApp number.</div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 20px;">
+                <label for="schoolName" class="form-label">School / Organization Name *</label>
+                <input
+                  type="text"
+                  id="schoolName"
+                  name="schoolName"
+                  class="form-input"
+                  placeholder="St. Angels School, Rohini"
+                  required
+                  autocomplete="organization"
+                />
+                <div class="field-error" id="error-schoolName">Please enter your school or organization name.</div>
+              </div>
+
+              <button type="submit" id="submitDemoBtn" class="btn btn-primary" style="width: 100%;">
+                <span class="spinner" aria-hidden="true"></span>
+                <span id="submitBtnLabel">Book My Demo</span>
+              </button>
+            </form>
+
+            <!-- Confirmation State -->
+            <div id="demoConfirmation" class="confirmation-state" role="status" aria-live="polite">
+              <div class="confirm-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3 class="h3" style="margin-bottom: 8px;">Demo request received!</h3>
+              <p style="font-size: 0.9375rem; color: var(--text-secondary); margin-bottom: 18px;">
+                Demo request received! Rishabh from Saarrthi will reach out within 24 hours.
+              </p>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="resetDemoForm()">
+                Submit another school
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       9. MINIMAL FOOTER
+       ======================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <strong>Alumni Connect</strong> &middot; A product by
+        <a href="https://saarrthi.co.in" target="_blank" rel="noopener noreferrer" style="color: var(--brand-orange); font-weight: 500;">Saarrthi.co.in</a>
+      </div>
+
+      <div class="footer-links">
+        <a href="mailto:rishabh@saarrthi.co.in">rishabh@saarrthi.co.in</a>
+        <span>&middot;</span>
+        <a href="tel:+919810974035">+91 981 097 4035</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * ==========================================================================
+     * CONFIGURATION: Lead Capture Webhook
+     * Replace empty string with your Google Apps Script Web App URL or Formspree
+     * endpoint (e.g., "https://formspree.io/f/yourFormId").
+     * ==========================================================================
+     */
+    const WEBHOOK_URL = "";
+
+    /* ==========================================================================
+       1. SCROLL REVEAL, HEADER ELEVATION, ACTIVE NAV & COUNT-UP NUMBERS
+       ========================================================================== */
+    (function initLightAnimations() {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            } else {
+              entry.target.classList.remove('is-visible');
+            }
+          });
+        }, {
+          threshold: 0.1,
+          rootMargin: '0px 0px -24px 0px'
+        });
+
+        revealEls.forEach((el) => revealObserver.observe(el));
+      }
+
+      const counterEls = document.querySelectorAll('.pain-number[data-count-target]');
+      function animateCounter(el) {
+        if (el.dataset.counting === 'true') return;
+        el.dataset.counting = 'true';
+
+        const target = parseInt(el.getAttribute('data-count-target'), 10);
+        const prefix = el.getAttribute('data-count-prefix') || '';
+        const suffix = el.getAttribute('data-count-suffix') || '';
+
+        if (prefersReduced || isNaN(target)) {
+          el.textContent = prefix + target + suffix;
+          el.dataset.counting = 'false';
+          return;
+        }
+
+        const duration = 850;
+        const startTime = performance.now();
+
+        function tick(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.round(eased * target);
+          el.textContent = prefix + current + suffix;
+
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            el.textContent = prefix + target + suffix;
+            el.dataset.counting = 'false';
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const counterObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+            }
+          });
+        }, { threshold: 0.35 });
+
+        counterEls.forEach((el) => counterObserver.observe(el));
+      }
+
+      const header = document.getElementById('siteHeader');
+      const navLinks = document.querySelectorAll('.header-nav a[data-nav-target]');
+      const trackedSections = Array.from(navLinks)
+        .map((link) => document.getElementById(link.getAttribute('data-nav-target')))
+        .filter(Boolean);
+
+      function onScrollUpdate() {
+        if (header) {
+          header.classList.toggle('scrolled', window.scrollY > 12);
+        }
+
+        const scrollPos = window.scrollY + 140;
+        let currentId = '';
+        trackedSections.forEach((sec) => {
+          if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+            currentId = sec.id;
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('data-nav-target') === currentId);
+        });
+      }
+
+      window.addEventListener('scroll', onScrollUpdate, { passive: true });
+      onScrollUpdate();
+    })();
+
+    /* ==========================================================================
+       2. MOBILE HAMBURGER MENU TOGGLE
+       ========================================================================== */
+    const hamburgerBtn = document.getElementById('mobileHamburgerBtn');
+    const mobileDrawer = document.getElementById('mobileNavDrawer');
+    const iconOpen = document.getElementById('hamburgerIconOpen');
+    const iconClose = document.getElementById('hamburgerIconClose');
+
+    function closeMobileMenu() {
+      if (!mobileDrawer || !hamburgerBtn) return;
+      mobileDrawer.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      if (iconOpen) iconOpen.style.display = 'block';
+      if (iconClose) iconClose.style.display = 'none';
+    }
+
+    if (hamburgerBtn && mobileDrawer) {
+      hamburgerBtn.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+        if (iconOpen) iconOpen.style.display = isOpen ? 'none' : 'block';
+        if (iconClose) iconClose.style.display = isOpen ? 'block' : 'none';
+      });
+    }
+
+    /* ==========================================================================
+       3. EXPANDABLE HIDDEN COST CARDS ON MOBILE
+       ========================================================================== */
+    function togglePainCard(cardEl) {
+      if (window.innerWidth >= 768) return;
+      const expanded = cardEl.classList.toggle('expanded');
+      cardEl.setAttribute('aria-expanded', String(expanded));
+    }
+
+    /* ==========================================================================
+       4. TESTIMONIALS MOBILE CAROUSEL LOGIC
+       ========================================================================== */
+    let currentTestimonialIdx = 0;
+    const carouselEl = document.getElementById('testimonialsCarousel');
+    const dotBtns = document.querySelectorAll('#testimonialDots .carousel-dot');
+
+    function updateCarouselDots(idx) {
+      currentTestimonialIdx = idx;
+      dotBtns.forEach((dot, i) => {
+        dot.classList.toggle('active', i === idx);
+      });
+    }
+
+    function goToTestimonialSlide(idx) {
+      if (!carouselEl) return;
+      const cards = carouselEl.querySelectorAll('.testimonial-card');
+      if (!cards[idx]) return;
+      const targetLeft = cards[idx].offsetLeft - carouselEl.offsetLeft;
+      carouselEl.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      updateCarouselDots(idx);
+    }
+
+    function stepTestimonialCarousel(delta) {
+      const total = dotBtns.length || 3;
+      const nextIdx = (currentTestimonialIdx + delta + total) % total;
+      goToTestimonialSlide(nextIdx);
+    }
+
+    if (carouselEl) {
+      carouselEl.addEventListener('scroll', () => {
+        const cards = carouselEl.querySelectorAll('.testimonial-card');
+        if (!cards.length) return;
+        const cardWidth = cards[0].offsetWidth + 14;
+        const approxIdx = Math.min(cards.length - 1, Math.max(0, Math.round(carouselEl.scrollLeft / cardWidth)));
+        if (approxIdx !== currentTestimonialIdx) {
+          updateCarouselDots(approxIdx);
+        }
+      }, { passive: true });
+    }
+
+    /* ==========================================================================
+       5. DEMO BOOKING LEAD CAPTURE FORM VALIDATION & SUBMISSION
+       ========================================================================== */
+    (function initDemoForm() {
+      const form = document.getElementById('demoBookingForm');
+      const submitBtn = document.getElementById('submitDemoBtn');
+      const submitLabel = document.getElementById('submitBtnLabel');
+      const confirmationBox = document.getElementById('demoConfirmation');
+
+      if (!form) return;
+
+      const fields = {
+        fullName: {
+          el: document.getElementById('fullName'),
+          err: document.getElementById('error-fullName'),
+          validate: (val) => val.trim().length >= 2
+        },
+        workEmail: {
+          el: document.getElementById('workEmail'),
+          err: document.getElementById('error-workEmail'),
+          validate: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim())
+        },
+        phoneNumber: {
+          el: document.getElementById('phoneNumber'),
+          err: document.getElementById('error-phoneNumber'),
+          validate: (val) => val.replace(/[^\d]/g, '').length >= 8
+        },
+        schoolName: {
+          el: document.getElementById('schoolName'),
+          err: document.getElementById('error-schoolName'),
+          validate: (val) => val.trim().length >= 2
+        }
+      };
+
+      Object.keys(fields).forEach((key) => {
+        const field = fields[key];
+        field.el.addEventListener('input', () => {
+          if (field.validate(field.el.value)) {
+            field.el.classList.remove('invalid');
+            field.err.classList.remove('visible');
+          }
+        });
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        let isValid = true;
+        let firstInvalidEl = null;
+
+        Object.keys(fields).forEach((key) => {
+          const field = fields[key];
+          const ok = field.validate(field.el.value);
+          if (!ok) {
+            isValid = false;
+            field.el.classList.add('invalid');
+            field.err.classList.add('visible');
+            if (!firstInvalidEl) firstInvalidEl = field.el;
+          } else {
+            field.el.classList.remove('invalid');
+            field.err.classList.remove('visible');
+          }
+        });
+
+        if (!isValid) {
+          if (firstInvalidEl) firstInvalidEl.focus();
+          return;
+        }
+
+        submitBtn.classList.add('loading');
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Booking Demo...';
+
+        const payload = {
+          fullName: fields.fullName.el.value.trim(),
+          workEmail: fields.workEmail.el.value.trim(),
+          phoneNumber: fields.phoneNumber.el.value.trim(),
+          schoolName: fields.schoolName.el.value.trim(),
+          recipientEmail: 'rishabh@saarrthi.co.in',
+          source: 'Alumni Connect B2B Landing Page',
+          submittedAt: new Date().toISOString()
+        };
+
+        try {
+          if (WEBHOOK_URL && WEBHOOK_URL.trim() !== "") {
+            await fetch(WEBHOOK_URL, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify(payload)
+            });
+          } else {
+            await new Promise((resolve) => setTimeout(resolve, 450));
+          }
+        } catch (err) {
+          console.warn('Webhook request fallback triggered:', err);
+        } finally {
+          submitBtn.classList.remove('loading');
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Book My Demo';
+
+          form.style.display = 'none';
+          confirmationBox.classList.add('visible');
+        }
+      });
+    })();
+
+    function resetDemoForm() {
+      const form = document.getElementById('demoBookingForm');
+      const confirmationBox = document.getElementById('demoConfirmation');
+      if (form && confirmationBox) {
+        form.reset();
+        confirmationBox.classList.remove('visible');
+        form.style.display = 'block';
+      }
+    }
+
+    /* ==========================================================================
+       6. SCOPED AUDIENCE TABS CONTROLLER (#outcomes SECTION)
+       ========================================================================== */
+    (function initOutcomesAudienceTabs() {
+      const outcomesSection = document.getElementById('outcomes');
+      if (!outcomesSection) return;
+
+      const tabs = Array.from(outcomesSection.querySelectorAll('.ac-outcomes-tab[role="tab"]'));
+      const panels = Array.from(outcomesSection.querySelectorAll('.ac-outcomes-panel[role="tabpanel"]'));
+
+      if (!tabs.length || !panels.length) return;
+
+      function activateTab(selectedTab, shouldFocus) {
+        tabs.forEach((tab) => {
+          const isSelected = tab === selectedTab;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+        });
+
+        const targetPanelId = selectedTab.getAttribute('aria-controls');
+        panels.forEach((panel) => {
+          const isMatch = panel.id === targetPanelId;
+          if (isMatch) {
+            panel.hidden = false;
+            panel.classList.remove('is-active');
+            void panel.offsetWidth;
+            panel.classList.add('is-active');
+          } else {
+            panel.hidden = true;
+            panel.classList.remove('is-active');
+          }
+        });
+
+        if (shouldFocus) {
+          selectedTab.focus();
+        }
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateTab(tab, false));
+
+        tab.addEventListener('keydown', (e) => {
+          let nextIndex = null;
+          if (e.key === 'ArrowRight') {
+            nextIndex = (index + 1) % tabs.length;
+          } else if (e.key === 'ArrowLeft') {
+            nextIndex = (index - 1 + tabs.length) % tabs.length;
+          } else if (e.key === 'Home') {
+            nextIndex = 0;
+          } else if (e.key === 'End') {
+            nextIndex = tabs.length - 1;
+          }
+
+          if (nextIndex !== null) {
+            e.preventDefault();
+            activateTab(tabs[nextIndex], true);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
